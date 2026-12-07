@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SI Mulher Segura - Fluxograma dos dados</title>
+<meta name="claude:search" content="Mapa no estilo metrô que mostra como os registros de violência contra mulheres entram no SI Mulher Segura, são tratados e saem para cada destinatário. Cada linha colorida é uma origem de dados; um ponto percorre a linha escolhida, passo a passo, com narração e referência normativa. Também chamado fluxograma de dados ou mapa de interoperabilidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -12,12 +13,12 @@
    PICTURE: o mapa grande, com um ponto que percorre a linha escolhida
    COLOUR and TYPE: branco, linhas vermelha, azul, âmbar, verde e preta; Figtree
    LAYOUT: título, mapa em largura total, controles e narração lado a lado */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--sec:light-dark(#5a616b,#a3abb6);--line:light-dark(#e4e7ec,#262c35);--card:light-dark(#f6f7f9,#161b22);--st:light-dark(#ffffff,#0e1116)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--sec:light-dark(#5a616b,#a3abb6);--line:light-dark(#e4e7ec,#262c35);--card:light-dark(#f6f7f9,#161b22);--box:light-dark(#edf2ff,#131c31);--st:light-dark(#ffffff,#0e1116)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px);max-width:1280px;margin:0 auto}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px);max-width:1720px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance;text-align:center}
 .lead{margin:0;color:var(--sec);text-align:justify;max-width:none!important;width:100%}
 .mapa{overflow-x:auto;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mapa svg{color:var(--ink);display:block;width:100%;min-width:760px;height:auto}
@@ -40,6 +41,7 @@ button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
 .nar p,.nar li{margin:0 0 10px;max-width:68ch;text-align:justify}
 .nar .txt ul{margin:0 0 10px;padding-left:20px}.nar .txt li{margin:0 0 4px}
 .nar strong{font-weight:700}
+.nar a{color:light-dark(#0a3fa8,#a9c4ff);text-decoration:underline;text-underline-offset:2px}
 .red:empty{display:none}
 .red{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .red p{font-size:13px;line-height:1.45;color:var(--sec);margin:0 0 6px;text-align:justify}
@@ -61,7 +63,7 @@ button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
   <h1>SI Mulher Segura - Fluxograma dos dados</h1>
   <p class="lead">O SI Mulher Segura reúne numa base nacional os registros de violência contra mulheres vindos dos sistemas públicos de saúde, assistência social, segurança e justiça. Cada dado chega pelo sistema de origem, é ligado à história da mesma mulher e volta à rede na medida da atribuição de cada serviço: para protegê-la no caso concreto e para orientar a política pública com dados agregados.</p>
 
-  <div class="mapa"><svg id="svg" viewBox="0 0 1200 600" role="img" aria-label="Mapa das linhas de dados do SI Mulher Segura"></svg></div>
+  <div class="mapa"><svg id="svg" viewBox="-100 0 1300 600" role="img" aria-label="Mapa das linhas de dados do SI Mulher Segura"></svg></div>
   <p class="dica-mob">Arraste o mapa para o lado para ver o tratamento e as saídas.</p>
 
   <div class="ctl">
@@ -74,7 +76,7 @@ button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
       </div>
       <div class="leg">
         <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>o dado segue</span>
-        <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#ffb400" stroke-width="5" stroke-dasharray="6 5"/></svg>depende de parecer</span>
+        <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="5" stroke-dasharray="6 5"/></svg>depende de análise ou parecer</span>
         <span><svg width="34" height="10" aria-hidden="true"><line x1="2" y1="5" x2="32" y2="5" stroke="#e6261f" stroke-width="5" stroke-dasharray="6 5"/></svg>bloqueado</span>
       </div>
     </div>
@@ -91,23 +93,23 @@ button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
 {
 const S = document.getElementById("svg");
 const NS = "http://www.w3.org/2000/svg";
-const LANE = [255,269,283,297,311,325];
+const LANE = [262,276,290,304,318];
 const ULT = LANE.length - 1;
 const E = {
-  src_saude:{x:250,y:80,n:"Saúde",s:"UBS, UPA · sistemas de saúde",lado:"e"},
-  src_ass:{x:250,y:165,n:"Assistência social",s:"CRAS, CREAS · Suas",lado:"e"},
-  src_form:{x:250,y:250,n:"Formulário do SI",s:"serviços sem sistema próprio",lado:"e"},
-  src_seg:{x:250,y:335,n:"Delegacia",s:"Sinesp",lado:"e"},
-  src_sinan:{x:250,y:420,n:"Vigilância em saúde",s:"Sinan",lado:"e"},
-  src_pdpj:{x:250,y:505,n:"Judiciário",s:"PDPJ-Br",lado:"e"},
+  src_saude:{x:250,y:185,n:"Saúde: Sinan e DATASUS",s:"notificação e demais bases do SUS",lado:"e"},
+  src_ass:{x:250,y:290,n:"Assistência: Suas e CadÚnico",s:"prontuário, RMA e demais bases do Suas",lado:"e"},
+  src_form:{x:250,y:80,n:"Formulário do SI",n2:"(FONAR Adaptado)",s:"via alternativa de registro",lado:"e"},
+  src_seg:{x:250,y:395,n:"Segurança pública: Sinesp",s:"boletins e demais bases do Susp",lado:"e"},
+  src_pdpj:{x:250,y:500,n:"Justiça: CNJ e PDPJ-Br",s:"medidas protetivas · por adesão",lado:"e"},
   traduz:{x:440,hub:1,n:"Traduz"}, liga:{x:545,hub:1,n:"Liga"}, rotula:{x:655,hub:1,n:"Rotula"}, filtra:{x:760,hub:1,n:"Filtra"},
-  audit:{x:545,y:150,n:"Log de auditoria",lado:"c"}, cofre:{x:545,y:430,n:"Cofre de identidade",lado:"c"},
-  out_setor:{x:950,y:80,n:"Setor que atende",s:"conteúdo completo",lado:"d"},
-  out_rede:{x:950,y:170,n:"Rede e ponto focal",s:"núcleo comum ou resumo",lado:"d"},
-  out_fonar:{x:950,y:260,n:"FONAR eletrônico",s:"PDPJ-Br, pelo ACT",lado:"d"},
-  out_vig:{x:950,y:350,n:"Vigilância em saúde",s:"só números",lado:"d"},
-  out_gest:{x:950,y:440,n:"Gestão e indicadores",s:"agregados",lado:"d"},
-  out_pub:{x:950,y:530,n:"Painel público",s:"art. 7º e art. 12",lado:"d"}
+  audit:{x:545,y:165,n:"Log de auditoria",lado:"c"}, cofre:{x:545,y:430,n:"Cofre de identidade",lado:"c"},
+  out_setor:{x:950,y:75,n:"Setor que atende",s:"conteúdo completo",lado:"d"},
+  out_rede:{x:950,y:155,n:"Rede e ponto focal",s:"conforme análise",lado:"d"},
+  out_fonar:{x:950,y:235,n:"FONAR eletrônico",s:"PDPJ-Br, pelo ACT",lado:"d"},
+  out_vig:{x:950,y:315,n:"Vigilância em saúde",s:"só números",lado:"d"},
+  out_gest:{x:950,y:395,n:"Gestão e indicadores",s:"agregados",lado:"d"},
+  out_pub:{x:950,y:475,n:"Painel público",s:"integração dos entes · art. 7º",lado:"d"},
+  out_rel:{x:950,y:555,n:"Relatório bienal",s:"dados anonimizados · art. 12",lado:"d"}
 };
 const RED = {
   d1pu:["Decreto nº 13.083/2026, art. 1º, parágrafo único","O SI Mulher Segura constitui base nacional de consolidação dos registros de violência contra mulheres provenientes dos diversos sistemas informacionais públicos […]",1],
@@ -115,17 +117,34 @@ const RED = {
   d3p4:["Decreto nº 13.083/2026, art. 3º, § 4º","Compete ao Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome promover a integração dos sistemas operacionais do Suas com o SI Mulher Segura, sem prejuízo da continuidade […]",1],
   d4pu:["Decreto nº 13.083/2026, art. 4º, parágrafo único, I e II","I – núcleo comum obrigatório, composto pelos campos mínimos exigíveis de todos os pontos de entrada da […]; II – campos setoriais complementares, específicos de cada sistema de origem, estabelecidos de acordo com a natureza do atendimento prestado.",1],
   d5:["Decreto nº 13.083/2026, art. 5º, caput e inciso III","Deverão integrar os seus dados ao SI Mulher Segura, de forma contínua e automatizada: […] III – no âmbito municipal, os sistemas das guardas municipais, dos serviços de assistência social, dos centros de referência de atendimento à mulher e das unidades de saúde municipais sujeitas à obrigação de […]",1],
-  d5ii:["Decreto nº 13.083/2026, art. 5º, inciso II","nos âmbitos estadual e distrital, os sistemas dos órgãos e das entidades integrantes do Sistema Único de Segurança Pública – Susp e dos demais órgãos e entidades que tenham aderido ao Susp mediante instrumento de […]",1],
+  d5ii:["Decreto nº 13.083/2026, art. 5º, inciso II","nos âmbitos estadual e distrital, os sistemas dos órgãos e das entidades integrantes do Sistema Único de Segurança Pública - Susp e dos demais órgãos e entidades que tenham aderido ao Susp mediante instrumento de cooperação, […] tais como: a) polícias civis; b) polícias militares; c) corpos de bombeiros militares; d) órgãos do sistema penitenciário; e) institutos oficiais de criminalística, medicina legal e identificação; […]",1],
+  d3p1:["Decreto nº 13.083/2026, art. 3º, § 1º, I","Compete ao Ministério da Justiça e Segurança Pública: I – desenvolver e manter o SI Mulher Segura no âmbito do Sistema Nacional de Informações de Segurança Pública, Prisionais, de Rastreabilidade de Armas e Munições, de Material Genético, de Digitais e de Drogas - Sinesp;",1],
+  d9p1:["Decreto nº 13.083/2026, art. 9º, § 1º","Limita o tratamento a três finalidades: I – execução e avaliação de políticas públicas de enfrentamento da violência contra as mulheres; II – estatísticas e relatórios anonimizados, para transparência; III – estudos, pesquisa e persecução penal, observadas as hipóteses legais.",2],
+  cfess:["Código de Ética do/a Assistente Social (Resolução CFESS nº 273/1993), arts. 16 e 17","Art. 16. O sigilo protegerá o/a usuário/a em tudo aquilo de que o assistente social tome conhecimento, como decorrência do exercício da atividade profissional. Parágrafo único – Em trabalho multidisciplinar só poderão ser prestadas informações dentro dos limites do estritamente necessário. […] Art. 17. É vedado ao assistente social revelar sigilo profissional.",1],
+  l14149p1:["Lei nº 14.149/2021, art. 2º, § 1º","O formulário identifica fatores de risco de nova violência e subsidia a segurança pública, o Ministério Público, o Judiciário e a rede de proteção, devendo ser preservado, em qualquer hipótese, o sigilo das informações.",2],
+  lmp38a:["Lei nº 11.340/2006, art. 38-A, caput e parágrafo único","O juiz competente providenciará o registro da medida protetiva de urgência. Parágrafo único. As medidas protetivas de urgência serão, após sua concessão, imediatamente registradas em banco de dados […]",1],
+  lmp38b:["Lei nº 11.340/2006, art. 38-A, parágrafo único (redação da Lei nº 14.310/2022)","O banco de dados é mantido e regulamentado pelo CNJ, com acesso instantâneo do Ministério Público, da Defensoria Pública e dos órgãos de segurança pública e de assistência social, para fiscalização e efetividade das medidas.",2],
+  lmp17a:["Lei nº 11.340/2006, art. 17-A (incluído pela Lei nº 14.857/2024)","O nome da ofendida ficará sob sigilo nos processos em que se apuram crimes […]",1],
+  lgpd4:["Lei nº 13.709/2018 (LGPD), art. 4º, caput, III, e § 1º","Esta Lei não se aplica ao tratamento de dados pessoais: […] III - realizado para fins exclusivos de: […] § 1º O tratamento de dados pessoais previsto no inciso III será regido por legislação específica […]",1],
   d5p1:["Decreto nº 13.083/2026, art. 5º, § 1º","Os órgãos do Poder Judiciário, do Ministério Público e da Defensoria Pública poderão integrar os seus sistemas ao SI Mulher Segura mediante instrumento de cooperação firmado com o Ministério da Justiça […]",1],
-  d7p2:["Decreto nº 13.083/2026, art. 7º, § 2º","O Painel Público será disponibilizado em portal eletrônico do Governo federal e exibirá, no mínimo, os seguintes indicadores, segmentados por ente federativo e por órgão e entidade: […]",1],
+  d7:["Decreto nº 13.083/2026, art. 7º, caput","Fica instituído o Painel Público de Monitoramento da Integração de Dados do SI Mulher Segura, com a finalidade de divulgar, de forma permanente e atualizada, o grau de cumprimento das obrigações de integração de dados previstas neste Decreto.",1],
+  d7p2:["Decreto nº 13.083/2026, art. 7º, § 2º","O Painel Público será disponibilizado em portal eletrônico do Governo federal e exibirá, no mínimo, os seguintes indicadores, segmentados por ente federativo e por órgão e entidade: I – volume e regularidade da transmissão de dados para o SI Mulher Segura; II – percentual de completude dos campos do núcleo comum obrigatório; e III – índice de conformidade com os padrões técnicos de interoperabilidade.",1],
+  d7p3:["Decreto nº 13.083/2026, art. 7º, § 3º","O Painel Público subsidiará a apuração da inadimplência dos entes federativos, para fins da suspensão do recebimento de recursos financeiros de que trata o art. 6º.",1],
   d8:["Decreto nº 13.083/2026, art. 8º","A União apoiará os entes federativos na adequação de seus sistemas e na implementação de tecnologias destinadas à integração ao SI Mulher Segura, por meio da disponibilização de soluções tecnológicas, […]",1],
   d9p2:["Decreto nº 13.083/2026, art. 9º, § 2º","Os dados provenientes dos sistemas de informação em saúde inseridos no SI Mulher Segura terão finalidade sanitária e epidemiológica e não constituirão instrumento de denúncia ou de persecução penal.",1],
+  d9:["Decreto nº 13.083/2026, art. 9º, caput","O tratamento dos dados pessoais inseridos no SI Mulher Segura observará os princípios da finalidade, da adequação, da necessidade, da segurança, da prevenção, da não discriminação e da responsabilização, […]",1],
+  lgpd5:["Lei nº 13.709/2018 (LGPD), art. 5º, II","dado pessoal sensível: dado pessoal sobre origem racial ou étnica, […] dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural;",1],
+  lgpd11:["Lei nº 13.709/2018 (LGPD), art. 11, caput e II, “b”","O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses: […] II - sem fornecimento de consentimento do titular, nas hipóteses em que for indispensável para: […] b) tratamento compartilhado de dados necessários à execução, pela administração pública, de políticas públicas previstas em leis ou regulamentos;",1],
+  lgpd26:["Lei nº 13.709/2018 (LGPD), art. 26, caput","O uso compartilhado de dados pessoais pelo Poder Público deve atender a finalidades específicas de execução de políticas públicas e atribuição legal pelos órgãos e pelas entidades públicas, […]",1],
   d10:["Decreto nº 13.083/2026, art. 10, caput","O acesso aos dados do SI Mulher Segura será segmentado por perfis de usuário, concedidos conforme a atribuição funcional do agente público, e todas as consultas serão registradas em logs de auditoria, […]",1],
   d10p1:["Decreto nº 13.083/2026, art. 10, § 1º","A anonimização dos dados observará o tratamento padrão para a elaboração de estatísticas, relatórios analíticos e estudos destinados à ampla publicidade e ao controle social.",1],
   d10p2:["Decreto nº 13.083/2026, art. 10, § 2º","Os dados pessoais identificáveis somente serão acessíveis por agentes públicos credenciados, observados os princípios da finalidade, da necessidade e do controle de acesso.",1],
   d13p2:["Decreto nº 13.083/2026, art. 13, § 2º","As normas complementares de que trata o caput estabelecerão o dicionário de dados, o conteúdo do núcleo comum obrigatório e os campos setoriais complementares de que trata o art. 4º, referentes a cada sistema […]",1],
   d11p4:["Decreto nº 13.083/2026, art. 11, § 4º","O comitê gestor articula com o CNJ e o CNMP o intercâmbio com os sistemas do Formulário Nacional de Avaliação de Risco.",0],
-  d12:["Decreto nº 13.083/2026, art. 12","Relatório bienal, com dados anonimizados, publicado até o último dia útil do primeiro semestre do ano seguinte ao biênio.",0],
+  d12:["Decreto nº 13.083/2026, art. 12, caput","O relatório bienal de que trata o art. 4º, § 3º, da Lei nº 14.232, de 28 de outubro de 2021, será elaborado sob a coordenação do Ministério da Justiça e Segurança Pública e do Ministério das Mulheres, […] com base nos dados e nas informações integrados no SI Mulher Segura.",1],
+  d12p1:["Decreto nº 13.083/2026, art. 12, § 1º","O relatório bienal será publicado em meio eletrônico de acesso público, observados as técnicas de anonimização necessárias à proteção da identidade das vítimas e o disposto na legislação aplicável à proteção de dados pessoais e às restrições de publicidade.",1],
+  d12p2:["Decreto nº 13.083/2026, art. 12, § 2º","O relatório bienal apresentará diagnóstico consolidado na forma e na periodicidade estabelecidas pelo comitê gestor do SI Mulher Segura com, no mínimo, dados e informações sobre: I – violência contra as mulheres no País; e II – fluxos de atendimento.",1],
+  d12p4:["Decreto nº 13.083/2026, art. 12, § 4º","O relatório bienal será divulgado até o último dia útil do primeiro semestre do ano subsequente ao biênio de referência.",1],
   p903:["Portaria MJSP nº 903/2025","Quem registra boletim de ocorrência transmite os campos do FONAR ao MJSP pelo Sinesp Integração, ou registra diretamente no Sinesp PPE.",0],
   pc6:["Portaria Conjunta CNJ/CNMP nº 6/2025, art. 2º, parágrafo único","Autoriza o compartilhamento do FONAR com a Rede de Enfrentamento e a Rede de Atendimento.",0],
   act:["ACT nº 068/2024","Acordo de 60 meses entre CNJ, CNMP, Ministério das Mulheres e MJSP para o FONAR eletrônico e a integração entre Judiciário e segurança pública.",0],
@@ -140,65 +159,72 @@ const INFO = {
   audit:["Log de auditoria","Registra **quem consultou, o quê e quando** (Decreto 13.083/2026, art. 10).\n\nResponde à pergunta **\"quem viu meu caso?\"**.","norma",["d10"]],
   cofre:["Cofre de identidade","**Nome, CPF e contato ficam separados** do registro que circula. Abrir o cofre **exige justificativa** e fica no log.\n\nO decreto limita os dados identificáveis a **agentes públicos credenciados** (Decreto 13.083/2026, art. 10, § 2º). O cofre é o modo proposto de cumprir isso.","prop",["d10p2"]],
   out_setor:["Setor que atende","Vê o **conteúdo completo do que é seu**, inclusive os campos setoriais (Decreto 13.083/2026, art. 4º, parágrafo único, II).","prop",["d4pu"]],
-  out_rede:["Rede e ponto focal","Vê o **núcleo comum quando a mulher concorda**, ou só um **resumo** de outras bases.\n\nRegra proposta neste protótipo.","prop",[]],
+  out_rede:["Rede e ponto focal","O que cada linha entrega à rede **depende de análise** de finalidade, adequação e necessidade (Decreto 13.083/2026, art. 9º, caput).\n\nCada origem tem **regras próprias**: saúde, assistência, segurança e Justiça. Veja o passo de cada linha.","interp",["d9"]],
   out_fonar:["FONAR eletrônico","O FONAR aplicado **segue ao sistema do CNJ**, no formato a pactuar no **ACT nº 068/2024**.\n\nO intercâmbio passa pelo **comitê gestor** (Decreto 13.083/2026, art. 11, § 4º).","norma",["act","d11p4"]],
   out_vig:["Vigilância em saúde","Recebe de volta **só números**, como atendimentos de saúde sem notificação.\n\nA notificação **continua sendo ato do serviço de saúde** (Lei 10.778/2003, art. 1º).","prop",["l10778"]],
   out_gest:["Gestão e indicadores","**Contagens e cruzamentos agregados**: trajetória, tempo até a medida protetiva, risco alto sem medida, subnotificação.\n\nOs indicadores são proposta. A **anonimização** segue o Decreto 13.083/2026, art. 10, § 1º.","prop",["d10p1"]],
-  out_pub:["Painel público","Indicadores do Decreto 13.083/2026, **art. 7º, § 2º**, e **relatório bienal** do art. 12.\n\n**Só agregados**, com supressão de células pequenas.","norma",["d7p2","d12"]]
+  out_pub:["Painel público de integração","Mostra, **por ente federativo e por órgão**, o **grau de cumprimento das obrigações de integração** (Decreto 13.083/2026, art. 7º, caput).\n\nIndicadores mínimos: **volume e regularidade da transmissão**, **completude do núcleo comum** e **conformidade com os padrões de interoperabilidade** (art. 7º, § 2º).\n\n**Não exibe dado de violência.** Serve de base para apurar a inadimplência que leva à suspensão de recursos do art. 6º (art. 7º, § 3º).","norma",["d7","d7p2","d7p3"]],
+  out_rel:["Relatório bienal","Diagnóstico consolidado sobre a **violência contra as mulheres no País** e os **fluxos de atendimento**, feito com os dados integrados no SI (Decreto 13.083/2026, art. 12, caput e § 2º).\n\nCoordenação do **MJSP e do Ministério das Mulheres**. Publicação em meio eletrônico de acesso público, com **anonimização** que proteja a identidade das vítimas (§ 1º), até o **último dia útil do primeiro semestre** do ano seguinte ao biênio (§ 4º).","norma",["d12","d12p1","d12p2","d12p4"]]
 };
 const LINHAS = [
- {id:"saude",nome:"Saúde",cor:"#00a05a",src:"src_saude",passos:[
-  ["src_saude","A unidade de saúde atende a mulher","**Que dados:** os do atendimento de violência, nos campos que o **dicionário de dados** vier a fixar (Decreto 13.083/2026, art. 13, § 2º).\n\n**De onde:** dos **sistemas de informação em saúde**, que o Ministério da Saúde integra ao SI (art. 3º, § 3º).\n\n**Quem é obrigado:** as **unidades de saúde municipais sujeitas à notificação compulsória** (art. 5º, III).\n\nO decreto **não nomeia o e-SUS**: isso é hipótese deste protótipo.","norma",{refs:["d5","d3p3","d13p2"]}],
-  ["traduz"],["liga"],
-  ["cofre",null,null,null,{de:"liga"}],
-  ["rotula","Rótulo: origem saúde","Todo dado vindo dos sistemas de informação em saúde tem **finalidade sanitária e epidemiológica**.\n\nEle **não serve como instrumento de denúncia ou de persecução penal** (Decreto 13.083/2026, art. 9º, § 2º).","norma",{de:"liga",refs:["d9p2"]}],
-  ["filtra"],
-  ["out_setor","A unidade de saúde vê o que é seu","**Conteúdo completo**, com os campos setoriais (Decreto 13.083/2026, art. 4º, parágrafo único, II).","prop",{de:"filtra",refs:["d4pu"]}],
-  ["out_rede","A rede de proteção vê o núcleo comum","**Só se a mulher concordar** (proposta).\n\nO Decreto 13.083/2026, art. 9º, § 2º, veda o uso como **denúncia ou persecução penal**. Pela letra, **não impede** que serviços de proteção não policiais vejam o núcleo comum.\n\nLeitura nossa, **a confirmar em parecer**.","interp",{de:"filtra",refs:["d9p2"]}],
-  ["out_fonar","FONAR a partir da saúde","O FONAR subsidia medida protetiva e **pode chegar ao processo penal**.\n\nPor isso o envio a partir da saúde **depende de parecer** sobre o Decreto 13.083/2026, art. 9º, § 2º.\n\n**Até lá, nada é remetido.**","bloq",{de:"filtra",tipo:"parecer",refs:["d9p2"]}],
-  ["out_gest","Entra nos indicadores","Conta nos agregados, **sem identificação** (Decreto 13.083/2026, art. 10, § 1º).","prop",{de:"filtra",refs:["d10p1"]}]]},
- {id:"ass",nome:"Assistência social (Suas)",cor:"#ffb400",src:"src_ass",passos:[
-  ["src_ass","O CRAS ou o CREAS atende","**De onde:** dos **sistemas operacionais do Suas**, que o MDS integra ao SI (Decreto 13.083/2026, art. 3º, § 4º).\n\n**Quem é obrigado:** os **serviços municipais de assistência social** (art. 5º, III).\n\n**Que dados:** os campos do **dicionário de dados** (art. 13, § 2º), ainda não editado.","norma",{refs:["d3p4","d5","d13p2"]}],
-  ["traduz"],["liga"],
-  ["rotula","Rótulo: origem assistência","O **núcleo comum circula se a mulher concordar** (proposta).\n\nO **conteúdo socioassistencial** fica como campo setorial (Decreto 13.083/2026, art. 4º, parágrafo único, II).","prop",{refs:["d4pu"]}],
-  ["filtra"],
-  ["out_setor","A assistência vê o que é seu","**Conteúdo completo** e situação no CadÚnico.","prop",{de:"filtra"}],
-  ["out_rede","A rede vê que há acompanhamento","**Só se a mulher concordou.**\n\nEncaminhamentos chegam com o **interesse dela registrado**, e a **contrarreferência volta**.","prop",{de:"filtra"}],
-  ["out_gest","Entra nos indicadores","Conta na **trajetória pela rede** e na **porta da primeira procura**.","prop",{de:"filtra"}]]},
- {id:"form",nome:"Formulário do SI",cor:"#7a3db8",src:"src_form",passos:[
-  ["src_form","Serviço sem sistema próprio","**Quem usa:** Casa da Mulher Brasileira, centro de referência, casa-abrigo, conselho tutelar ou serviço de município pequeno.\n\n**Por quê:** a União oferece **solução tecnológica** a quem não tem sistema próprio (Decreto 13.083/2026, art. 8º).\n\nOs **centros de referência de atendimento à mulher** estão entre os obrigados a integrar (art. 5º, III).","norma",{refs:["d8","d5"]}],
+ {id:"form",nome:"Formulário do SI",n2:"(FONAR Adaptado)",cor:"#7a3db8",src:"src_form",passos:[
+  ["src_form","Registro direto no SI","**Quem usa:** Casa da Mulher Brasileira, centro de referência, casa-abrigo e conselho tutelar, e também **serviços de saúde e de assistência social**, sobretudo em município pequeno.\n\n**Por quê:** a União apoia os entes com **soluções tecnológicas** para a integração (Decreto 13.083/2026, art. 8º). O formulário atende quem **não tem sistema próprio** e serve de **via alternativa** a quem tem, quando o sistema de origem ainda não transmite ou não traz os campos do núcleo comum (proposta).\n\nOs **centros de referência de atendimento à mulher** estão entre os obrigados a integrar (art. 5º, III).","norma",{refs:["d8","d5"]}],
   ["traduz","Já nasce no dicionário comum","O formulário já usa os campos do **núcleo comum** (Decreto 13.083/2026, art. 4º, parágrafo único, I) e do **modelo FONAR**.\n\n**Não há o que traduzir.**","norma",{refs:["d4pu"]}],
-  ["liga","Consulta pelo CPF","O **CPF é o identificador principal**. Ao digitá-lo, o SI devolve:\n\n- o **cadastro de referência**;\n- os **atendimentos que esta porta pode ver**;\n- **sinais de outras bases**, como medida protetiva vigente.\n\n**Sem CPF**, a busca é por nome, nome da mãe e nascimento, e o vínculo fica **provável até ser validado**.","prop"],
+  ["liga","Consulta pelo CPF","O **CPF é o identificador principal**. Ao digitá-lo, o SI devolve:\n\n- o **cadastro de referência**;\n- os **atendimentos que esta porta pode ver**;\n- **sinais de outras bases**, como medida protetiva vigente.\n\n**Sem CPF**, a busca é por nome, nome da mãe e nascimento, e o vínculo fica **provável até ser validado**.\n\nProposta: fazer esse pareamento com o [Sistema de Deduplicação Probabilística de Registros de Saúde](https://github.com/operasusdev-sketch/Linkage_DB_SUS).","prop"],
   ["audit","A consulta fica no log","**Toda consulta é registrada** em log de auditoria (Decreto 13.083/2026, art. 10).","norma",{de:"liga",refs:["d10"]}],
   ["cofre",null,null,null,{de:"liga"}],
   ["rotula",null,null,null,{de:"liga"}],["filtra"],
   ["out_setor","O serviço vê o que é seu","**Conteúdo completo** e campos setoriais.","prop",{de:"filtra"}],
   ["out_rede","Encaminhamentos chegam à rede","Chegam com o **interesse da mulher registrado**.\n\nAs **comunicações que a lei torna obrigatórias** seguem sem depender da vontade dela.","prop",{de:"filtra"}],
   ["out_fonar","Pode valer como FONAR","**Condições:** Parte I respondida e declaração de veracidade marcada.\n\nCumpridas, **segue ao FONAR eletrônico**, no formato a pactuar no ACT nº 068/2024.\n\nO uso do modelo por outros órgãos é **facultado** pela Lei 14.149/2021, art. 2º, § 3º.","norma",{de:"filtra",refs:["l14149","act"]}],
-  ["out_gest","Entra nos indicadores","Conta nos agregados, **sem identificação** (Decreto 13.083/2026, art. 10, § 1º).","prop",{de:"filtra",refs:["d10p1"]}]]},
- {id:"seg",nome:"Boletim na delegacia",cor:"#0a5cff",src:"src_seg",passos:[
-  ["src_seg","A polícia registra o boletim","**Quem é obrigado:** os **órgãos do Susp** (Decreto 13.083/2026, art. 5º, II).\n\n**O que já chega:** o boletim e os **campos do FONAR**, pelo **Sinesp Integração** (Portaria MJSP nº 903/2025).","norma",{refs:["d5ii","p903"]}],
-  ["traduz"],["liga"],["rotula"],["filtra"],
-  ["out_setor","A segurança vê o conteúdo","**Boletim, FONAR e dados do agressor.**","prop",{de:"filtra"}],
-  ["out_rede","A rede vê o FONAR resumido","Vê o **nível de risco** e a **existência do boletim**.\n\nO FONAR **pode ser compartilhado com a rede** (Portaria Conjunta CNJ/CNMP nº 6/2025, art. 2º, parágrafo único).","norma",{de:"filtra",refs:["pc6"]}],
-  ["out_fonar","Intercâmbio com o FONAR eletrônico","Passa pelo **comitê gestor** (Decreto 13.083/2026, art. 11, § 4º) e pelo **ACT nº 068/2024**.","norma",{de:"filtra",refs:["d11p4","act"]}],
-  ["out_gest","Entra nos indicadores","Conta no **tempo até a medida protetiva** e no **risco alto sem medida**.","prop",{de:"filtra"}]]},
- {id:"sinan",nome:"Notificação no Sinan",cor:"#3b4350",src:"src_sinan",passos:[
-  ["src_sinan","A saúde notifica","**O que vem:** a **ficha de notificação de violência interpessoal**.\n\n**De onde:** de um **sistema nacional de informação em saúde**, que o Ministério da Saúde integra ao SI (Decreto 13.083/2026, art. 3º, § 3º).\n\nO SI é **complementar ao Sinan**, não o substitui (art. 1º, parágrafo único).","norma",{refs:["d3p3","d1pu"]}],
+  ["out_gest","Entra nos indicadores","Conta nos agregados, **sem identificação** (Decreto 13.083/2026, art. 10, § 1º).","prop",{de:"filtra",refs:["d10p1"]}],
+  ["out_pub",null,null,null,{de:"filtra"}],["out_rel",null,null,null,{de:"filtra"}]]},
+ {id:"saude",nome:"Saúde: Sinan e DATASUS",cor:"#00a05a",src:"src_saude",passos:[
+  ["src_saude","As bases do SUS chegam pelo Ministério da Saúde","O SI **não recebe o atendimento na ponta**. Recebe o que já está registrado nas **bases nacionais do SUS**, que o Ministério da Saúde integra ao SI (Decreto 13.083/2026, art. 3º, § 3º).\n\n**Bases candidatas:**\n\n- **Sinan**, notificação de violência interpessoal;\n- **SIH**, internações por agressão;\n- **SIA**, atendimentos ambulatoriais;\n- **e-SUS APS**, atenção primária;\n- **SIM**, óbitos por agressão, para o indicador de feminicídio.\n\nTodas são mantidas pelo **DATASUS**. O SI é **complementar ao Sinan**, não o substitui (art. 1º, parágrafo único).","prop",{refs:["d3p3","d1pu"]}],
   ["traduz"],
-  ["liga","Ligação validada pela vigilância","A ficha **nem sempre traz CPF**.\n\nEntra o **pareamento probabilístico**, e a ligação **só vale depois de validada**.","prop"],
-  ["rotula","Rótulo: finalidade sanitária","Dado de sistema de informação em saúde: **finalidade sanitária e epidemiológica**.\n\n**Sem uso como denúncia ou persecução penal** (Decreto 13.083/2026, art. 9º, § 2º).","norma",{refs:["d9p2"]}],
-  ["filtra","Só a saúde vê","Proposta deste protótipo: **nenhum outro perfil vê o registro individual**, **nem a existência dele**.","prop"],
-  ["out_rede","Não vai para a rede","**Bloqueio proposto** neste protótipo, **mais restritivo que a letra** do Decreto 13.083/2026, art. 9º, § 2º.\n\nMotivo: saber que a mulher passou pela saúde **já é informação sensível**.","bloq",{de:"filtra",tipo:"bloq",refs:["d9p2"]}],
-  ["out_fonar","Não completa o FONAR","Leitura do Decreto 13.083/2026, art. 9º, § 2º: o FONAR subsidia medida protetiva e **pode chegar ao processo penal**.\n\nO **caminho inverso é possível**: o FONAR pré-preencher a ficha do Sinan.","bloq",{de:"filtra",tipo:"bloq",refs:["d9p2"]}],
-  ["out_vig","Volta como número","Volta o número de **atendimentos de saúde sem notificação**, por município e mês.\n\nServe para a **vigilância buscar a lacuna**.","prop",{de:"filtra"}],
-  ["out_pub","Painel e relatório","**Só agregados anonimizados** (Decreto 13.083/2026, art. 10, § 1º, e art. 12).","norma",{de:"filtra",refs:["d10p1","d12"]}]]},
- {id:"pdpj",nome:"Medida protetiva",cor:"#e6261f",src:"src_pdpj",passos:[
-  ["src_pdpj","O juiz decide a medida","**O que vem:** pedido, deferimento e descumprimento da medida.\n\n**Condição:** o Judiciário integrar seus sistemas por **instrumento de cooperação** com o MJSP (Decreto 13.083/2026, art. 5º, § 1º).\n\nÉ **adesão, não obrigação**.","norma",{refs:["d5p1"]}],
-  ["traduz"],["liga"],["rotula"],["filtra"],
-  ["out_setor","Segurança e Defensoria veem o conteúdo","**Tipo de medida** e **andamento do processo**.","prop",{de:"filtra"}],
-  ["out_rede","A rede vê que há medida","Vira **sinal na consulta pelo CPF**: \"medida protetiva vigente\".\n\nA resposta do FONAR **continua sendo da mulher**.","prop",{de:"filtra"}],
-  ["out_gest","Entra nos indicadores","Conta nos **descumprimentos**, no **tempo até a medida** e no **risco alto sem medida**.","prop",{de:"filtra"}]]}
+  ["liga","Ligação validada pela vigilância","Nem toda base traz CPF: a **ficha do Sinan nem sempre traz**.\n\nEntra o **pareamento probabilístico**, e a ligação **só vale depois de validada**.","prop"],
+  ["cofre",null,null,null,{de:"liga"}],
+  ["rotula","Rótulo: origem saúde","Todo dado vindo dos sistemas de informação em saúde tem **finalidade sanitária e epidemiológica**.\n\nEle **não serve como instrumento de denúncia ou de persecução penal** (Decreto 13.083/2026, art. 9º, § 2º).","norma",{de:"liga",refs:["d9p2"]}],
+  ["filtra","Filtra com cautela reforçada","O **registro individual fica com a saúde** (proposta).\n\nOutros perfis só veem o que passar pela **análise de finalidade e necessidade** (Decreto 13.083/2026, art. 9º, caput), **nunca para denúncia ou persecução penal** (art. 9º, § 2º).","prop",{refs:["d9","d9p2"]}],
+  ["out_setor","A saúde vê o que é seu","**Conteúdo completo**, com os campos setoriais (Decreto 13.083/2026, art. 4º, parágrafo único, II).","prop",{de:"filtra",refs:["d4pu"]}],
+  ["out_rede","Rede: o que segue depende de análise","Dado de saúde é **dado pessoal sensível** (LGPD, art. 5º, II). O que a rede recebe **depende de análise** da finalidade, da adequação e da necessidade de cada campo (Decreto 13.083/2026, art. 9º, caput).\n\nO art. 9º, § 2º, **veda o uso como denúncia ou persecução penal**, não o compartilhamento com a rede de proteção. Pela letra, serviços não policiais podem receber o que for **compatível com a finalidade sanitária e epidemiológica**.\n\nSem consentimento, a base é a **execução de política pública** prevista em lei ou regulamento (LGPD, arts. 11, II, \"b\", e 26).\n\nProposta: as normas complementares (art. 13, § 2º) definem **quais campos seguem e em que condições**, no mínimo necessário (art. 3º, § 3º).","interp",{de:"filtra",tipo:"parecer",refs:["d9p2","d9","lgpd5","lgpd11","lgpd26"]}],
+  ["out_vig","Volta à vigilância como indicador","A vigilância recebe **contagens agregadas**, por município e mês, para medir a **subnotificação**:\n\n- atendimentos por agressão no SIH, no SIA ou no e-SUS **sem ficha no Sinan**;\n- mulheres atendidas em **outras portas da rede** sem registro na saúde;\n- **óbitos por agressão** no SIM sem notificação anterior.\n\n**Nenhum caso individual volta.** A busca ativa e a notificação **continuam sendo atos da saúde** (Lei 10.778/2003, art. 1º).","prop",{de:"filtra",refs:["l10778"]}],
+  ["out_gest","Entra nos indicadores","Conta nos agregados, **sem identificação** (Decreto 13.083/2026, art. 10, § 1º).","prop",{de:"filtra",refs:["d10p1"]}],
+  ["out_pub",null,null,null,{de:"filtra"}],["out_rel",null,null,null,{de:"filtra"}]]},
+ {id:"ass",nome:"Assistência: Suas e CadÚnico",cor:"#ffb400",src:"src_ass",passos:[
+  ["src_ass","As bases do Suas chegam pelo MDS","O SI **não recebe o atendimento na ponta**. Recebe o que já está registrado nos **sistemas operacionais do Suas**, que o MDS integra ao SI, sem prejuízo das notificações compulsórias vigentes (Decreto 13.083/2026, art. 3º, § 4º).\n\n**Bases candidatas:**\n\n- **Prontuário Eletrônico do Suas**, acompanhamento das famílias no CRAS e no CREAS;\n- **RMA**, registro mensal de atendimentos dos CRAS, CREAS e Centros POP;\n- **CadÚnico**, situação socioeconômica da família;\n- **CadSUAS**, cadastro das unidades e dos serviços.\n\n**Quem é obrigado:** os serviços municipais de assistência social (art. 5º, III). Quais bases entram é hipótese deste protótipo.","prop",{refs:["d3p4","d5"]}],
+  ["traduz"],
+  ["liga","Liga pelo CPF ou pelo NIS","O CadÚnico identifica a pessoa pelo **CPF** e pelo **NIS**. O identificador vira pseudônimo.\n\nQuando falta, entra o **pareamento probabilístico**, e a ligação **só vale depois de validada**.","prop"],
+  ["cofre",null,null,null,{de:"liga"}],
+  ["rotula","Rótulo: origem assistência","O dado carrega a **origem socioassistencial**.\n\nDiferente da saúde, o decreto **não dá ao dado da assistência proteção expressa** contra o uso em persecução penal: pela letra, a finalidade do art. 9º, § 1º, III, também o alcança (leitura nossa).\n\nPesa contra esse uso o **sigilo profissional** da/o assistente social (Código de Ética, Resolução CFESS nº 273/1993, arts. 16 e 17).","interp",{de:"liga",refs:["d9p1","cfess"]}],
+  ["filtra","Filtra com sigilo profissional","O **prontuário fica com a assistência** (proposta).\n\nEm trabalho em rede, só segue **o estritamente necessário** (Código de Ética, art. 16, parágrafo único) e o que passar pela análise de finalidade e necessidade (Decreto 13.083/2026, art. 9º, caput).","prop",{refs:["cfess","d9"]}],
+  ["out_setor","A assistência vê o que é seu","**Conteúdo completo** e situação no CadÚnico.","prop",{de:"filtra"}],
+  ["out_rede","Rede: o que segue depende de análise","O dado socioassistencial **não está no rol de dado sensível** da LGPD (art. 5º, II), mas costuma trazer dados sensíveis e é **de alto risco** para a mulher. O que segue **depende de análise** de finalidade, adequação e necessidade (Decreto 13.083/2026, art. 9º, caput).\n\nA base é a **execução de política pública** de enfrentamento (art. 9º, § 1º, I; LGPD, art. 26). O uso do CadÚnico por outros órgãos segue **regras próprias** (Decreto nº 11.016/2022).\n\nProposta: encaminhamentos chegam com o **interesse da mulher registrado**, e a **contrarreferência volta**.","interp",{de:"filtra",tipo:"parecer",refs:["d9","d9p1","lgpd5","lgpd26"]}],
+  ["out_gest","Volta à vigilância socioassistencial como indicador","A vigilância socioassistencial recebe **contagens agregadas**, por município e mês:\n\n- **trajetória pela rede** e **porta da primeira procura**;\n- **medidas protetivas vigentes** sem acompanhamento socioassistencial;\n- **tempo** entre o primeiro atendimento e o encaminhamento.\n\n**Nenhum caso individual volta.**","prop",{de:"filtra"}],
+  ["out_pub",null,null,null,{de:"filtra"}],["out_rel",null,null,null,{de:"filtra"}]]},
+ {id:"seg",nome:"Segurança pública: Sinesp",cor:"#0a5cff",src:"src_seg",passos:[
+  ["src_seg","As bases do Susp chegam pelo Sinesp","O SI **não recebe o atendimento na ponta**. Recebe o que os órgãos do **Susp** já registram, pelo **Sinesp**, onde o próprio SI é mantido (Decreto 13.083/2026, art. 3º, § 1º, I).\n\n**Bases candidatas:**\n\n- **boletins de ocorrência** das polícias civis, com os campos do FONAR, pelo Sinesp Integração ou pelo Sinesp PPE (Portaria MJSP nº 903/2025);\n- atendimentos das **polícias militares**, como as patrulhas Maria da Penha;\n- **laudos** dos institutos de medicina legal;\n- dados do **sistema penitenciário** sobre o agressor.\n\n**Quem é obrigado:** os órgãos do Susp do art. 5º, II, entre eles polícias civis e militares, institutos oficiais de perícia e sistema penitenciário. Quais bases entram é hipótese deste protótipo.","prop",{refs:["d3p1","d5ii","p903"]}],
+  ["traduz"],
+  ["liga","Liga à mesma mulher","O boletim costuma trazer o **CPF da mulher**, que vira pseudônimo.\n\nSem CPF, entra o **pareamento probabilístico**, e a ligação **só vale depois de validada**.","prop"],
+  ["cofre",null,null,null,{de:"liga"}],
+  ["rotula","Rótulo: origem segurança pública","O dado carrega a **origem policial**. Pela letra, ele pode servir às finalidades do art. 9º, § 1º, **inclusive à persecução penal** (inciso III, observadas as hipóteses legais).\n\nO FONAR tem regra própria: o **sigilo das informações** deve ser preservado em qualquer hipótese (Lei 14.149/2021, art. 2º, § 1º).","interp",{de:"liga",refs:["d9p1","l14149p1"]}],
+  ["filtra","Filtra por atribuição","O **boletim completo** e os **dados do agressor** ficam com a segurança pública (proposta).\n\nOutros perfis só veem o que passar pela análise de finalidade e necessidade (Decreto 13.083/2026, art. 9º, caput), sem expor a investigação nem a mulher.","prop",{refs:["d9"]}],
+  ["out_setor","A segurança vê o conteúdo","**Boletim, FONAR e dados do agressor.**","prop",{de:"filtra"}],
+  ["out_rede","Rede: o que segue depende de análise","O FONAR **pode ser compartilhado** com a Rede de Enfrentamento e a Rede de Atendimento (Portaria Conjunta CNJ/CNMP nº 6/2025, art. 2º, parágrafo único), **preservado o sigilo** (Lei 14.149/2021, art. 2º, § 1º).\n\nO **boletim** e os **dados do agressor** seguem só depois da análise de finalidade e necessidade (Decreto 13.083/2026, art. 9º, caput). Como o SI não trata o dado **só** para segurança pública, a exceção do art. 4º, III, da LGPD não o afasta (leitura nossa). Laudos trazem **dado de saúde**, que é sensível (LGPD, art. 5º, II).\n\nProposta: a rede vê o **nível de risco** e a **existência do boletim**; o restante, conforme as normas complementares (art. 13, § 2º).","interp",{de:"filtra",tipo:"parecer",refs:["pc6","l14149p1","d9","lgpd4","lgpd5"]}],
+  ["out_fonar","Intercâmbio com o FONAR eletrônico","Passa pelo **comitê gestor** (Decreto 13.083/2026, art. 11, § 4º) e pelo **ACT nº 068/2024**.","norma",{de:"filtra",refs:["d11p4","act"]}],
+  ["out_gest","Volta à segurança como indicador","A segurança pública recebe **contagens agregadas**, por município e mês:\n\n- boletins de violência doméstica **sem FONAR aplicado**;\n- **risco alto sem pedido de medida protetiva**;\n- **tempo** entre o boletim e a decisão sobre a medida.\n\n**Nenhum caso individual volta.**","prop",{de:"filtra"}],
+  ["out_pub",null,null,null,{de:"filtra"}],["out_rel",null,null,null,{de:"filtra"}]]},
+ {id:"pdpj",nome:"Justiça: CNJ e PDPJ-Br",cor:"#e6261f",src:"src_pdpj",passos:[
+  ["src_pdpj","As bases da Justiça chegam por cooperação","O SI **não recebe o processo na ponta**. Recebe o que o Judiciário, o Ministério Público e a Defensoria já registram, **se aderirem** por instrumento de cooperação com o MJSP (Decreto 13.083/2026, art. 5º, § 1º). É **adesão, não obrigação**.\n\n**Bases candidatas:**\n\n- **banco nacional de medidas protetivas**, mantido e regulamentado pelo CNJ (Lei 11.340/2006, art. 38-A, parágrafo único);\n- **processos** de violência doméstica na **PDPJ-Br**;\n- **FONAR eletrônico**, que já funciona na PDPJ-Br;\n- sistemas do **Ministério Público** e da **Defensoria**.\n\nQuais bases entram é hipótese deste protótipo.","prop",{refs:["d5p1","lmp38a","lmp38b"]}],
+  ["traduz"],
+  ["liga","Liga à mesma mulher","O processo costuma trazer o **CPF das partes**. O da mulher vira pseudônimo.\n\nSem CPF, entra o **pareamento probabilístico**, e a ligação **só vale depois de validada**.","prop"],
+  ["cofre",null,null,null,{de:"liga"}],
+  ["rotula","Rótulo: origem Justiça","O dado carrega a **origem judicial**.\n\nO **nome da mulher fica sob sigilo** nos processos sobre crimes de violência doméstica e familiar. O sigilo **não alcança** o nome do autor nem os demais dados do processo (Lei 11.340/2006, art. 17-A).","norma",{de:"liga",refs:["lmp17a"]}],
+  ["filtra","Filtra por atribuição","O **conteúdo do processo** fica com o sistema de Justiça (proposta).\n\nOs demais perfis veem o que a **lei já garante** e o que passar pela análise de finalidade e necessidade (Decreto 13.083/2026, art. 9º, caput).","prop",{refs:["d9"]}],
+  ["out_setor","Justiça e segurança veem a medida","Veem **tipo e vigência da medida protetiva**: a lei garante ao Ministério Público, à Defensoria e aos órgãos de **segurança pública** acesso **instantâneo** ao banco de medidas (Lei 11.340/2006, art. 38-A, parágrafo único).\n\nO **andamento do processo** fica com quem atua nele (proposta).","norma",{de:"filtra",refs:["lmp38a","lmp38b"]}],
+  ["out_rede","Rede: a assistência já tem acesso por lei","Os órgãos de **assistência social** têm acesso **instantâneo** ao banco de medidas protetivas, para fiscalização e efetividade (Lei 11.340/2006, art. 38-A, parágrafo único).\n\nPara os **demais serviços da rede**, o que segue **depende de análise** de finalidade e necessidade (Decreto 13.083/2026, art. 9º, caput).\n\nProposta: a medida vira **sinal na consulta pelo CPF**, \"medida protetiva vigente\", sem o conteúdo do processo.","interp",{de:"filtra",tipo:"parecer",refs:["lmp38b","d9"]}],
+  ["out_gest","Volta à Justiça como indicador","O sistema de Justiça recebe **contagens agregadas**, por comarca e mês:\n\n- **tempo** entre o pedido e a decisão da medida;\n- **descumprimentos** de medida;\n- casos de **risco alto sem medida**, contados a partir das outras portas.\n\n**Nenhum caso individual volta.**","prop",{de:"filtra"}],
+  ["out_rel",null,null,null,{de:"filtra"}]]}
 ];
 const ROT = {norma:["Norma","t-norma"],prop:["Proposta","t-prop"],interp:["Interpretação","t-interp"],bloq:["Bloqueado ou condicionado","t-bloq"]};
 
@@ -212,8 +238,8 @@ function rota(a, b){
 }
 function d(pts){ return pts.map((p, i) => (i ? "L" : "M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" "); }
 function rotaSaida(a, b, li){
-  const yf = b.y + (li - ULT/2)*6;
-  const xt = 800 + li*16;
+  const yf = b.y + (li - ULT/2)*11;
+  const xt = 838 + li*17;
   return [a, {x:xt, y:a.y}, {x:xt, y:yf}, {x:b.x-30, y:yf}, {x:b.x, y:b.y}];
 }
 function segs(L, li){
@@ -228,35 +254,50 @@ function segs(L, li){
 }
 
 const gFundo = el("g", {}, S), gLinhas = el("g", {}, S), gEst = el("g", {}, S), gTop = el("g", {}, S);
-[["1. Recebe",170],["2. Trata",600],["3. Fornece",1040]].forEach(t => { const x = el("text", {x:t[1], y:34, "text-anchor":"middle", class:"lbl", "font-size":20, "font-weight":800}, gFundo); x.textContent = t[0]; });
-el("rect", {x:395, y:200, width:410, height:180, rx:26, fill:"none", stroke:"currentColor", "stroke-opacity":.25, "stroke-width":2, "stroke-dasharray":"8 8"}, gFundo);
-[["SI Mulher Segura",405],["dentro do Sinesp",562]].forEach(t => { const x = el("text", {x:t[1], y:190, "text-anchor":"start", class:"lbl", "font-size":15, "font-weight":600}, gFundo); x.textContent = t[0]; });
+[["1. Entrada dos dados",120],["2. Tratamento e integração dos dados",600],["3. Fornecimento dos dados",1040]].forEach(t => { const x = el("text", {x:t[1], y:34, "text-anchor":"middle", class:"lbl", "font-size":20, "font-weight":800}, gFundo); x.textContent = t[0]; });
+el("rect", {x:388, y:98, width:424, height:396, rx:30, fill:"var(--box)", stroke:"var(--ink)", "stroke-width":3}, gFundo);
+el("rect", {x:410, y:80, width:312, height:36, rx:18, fill:"var(--ink)"}, gFundo);
+{ const tt = el("text", {x:430, y:104, class:"lbl", "font-size":18, "font-weight":800}, gFundo); tt.style.fill = "var(--bg)"; tt.textContent = "SI Mulher Segura"; const t2 = el("tspan", {"font-weight":400, "font-size":15}, tt); t2.textContent = "  ·  dentro do Sinesp"; }
 [["audit","liga"],["cofre","liga"]].forEach(p => el("line", {x1:E[p[0]].x, y1:E[p[0]].y, x2:E[p[1]].x, y2:E[p[0]].y < 290 ? 250 : 330, stroke:"currentColor", "stroke-opacity":.18, "stroke-width":3}, gFundo));
 
 const caminhos = [];
 LINHAS.forEach((L, li) => {
   const g = el("g", {"data-l":L.id}, gLinhas);
-  segs(L, li).forEach(s => {
-    const cor = s.tipo === "bloq" ? "#e6261f" : (s.tipo === "parecer" ? "#ffb400" : L.cor);
-    const p = el("path", {d:d(s.pts), fill:"none", stroke:cor, "stroke-width":8, "stroke-linecap":"round", "stroke-linejoin":"round"}, g);
-    if(s.tipo){ p.setAttribute("stroke-dasharray", "12 10"); }
-    if(s.tipo === "bloq"){ const f = s.pts[s.pts.length-1]; const x = el("g", {transform:"translate("+(f.x-44)+" "+f.y+")"}, g); el("circle", {r:13, fill:"#e6261f"}, x); el("path", {d:"M-5 -5L5 5M5 -5L-5 5", stroke:"#fff", "stroke-width":3, "stroke-linecap":"round"}, x); }
-    caminhos.push({l:li, i:s.i, path:p, pts:s.pts});
+  const ss = segs(L, li), C = [], B = [], TR = [], BR = [];
+  ss.forEach(s => {
+    const cor = s.tipo === "bloq" ? "#e6261f" : L.cor;
+    const full = el("path", {d:d(s.pts), fill:"none", stroke:"none"}, g);
+    caminhos.push({l:li, i:s.i, path:full, pts:s.pts});
+    if(s.pts.length === 5){
+      const tr = s.pts.slice(0, 3), br = s.pts.slice(2);
+      const brC = [{x:br[0].x+6, y:br[0].y}].concat(br.slice(1));
+      C.push(tr); B.push(brC); TR.push([tr, cor]); BR.push([br, cor, s.tipo]);
+    } else {
+      const p = el("path", {d:d(s.pts), fill:"none", stroke:cor, "stroke-width":8, "stroke-linecap":"round", "stroke-linejoin":"round"}, g);
+      if(s.tipo){ p.setAttribute("stroke-dasharray", "12 10"); }
+    }
+    if(s.tipo === "bloq"){ const f = s.pts[s.pts.length-1]; const x = el("g", {"data-l":L.id, transform:"translate("+(f.x-44)+" "+f.y+")"}, gTop); el("circle", {r:13, fill:"#e6261f"}, x); el("path", {d:"M-5 -5L5 5M5 -5L-5 5", stroke:"#fff", "stroke-width":3, "stroke-linecap":"round"}, x); }
   });
+  C.forEach(pts => el("path", {d:d(pts), fill:"none", stroke:"var(--bg)", "stroke-width":14, "stroke-linecap":"round", "stroke-linejoin":"round"}, g));
+  B.forEach(pts => el("path", {d:d(pts), fill:"none", stroke:"var(--bg)", "stroke-width":14, "stroke-linecap":"butt", "stroke-linejoin":"round"}, g));
+  TR.forEach(t => el("path", {d:d(t[0]), fill:"none", stroke:t[1], "stroke-width":8, "stroke-linecap":"round", "stroke-linejoin":"round"}, g));
+  BR.forEach(t => { const p = el("path", {d:d(t[0]), fill:"none", stroke:t[1], "stroke-width":8, "stroke-linecap":"round", "stroke-linejoin":"round"}, g); if(t[2]){ p.setAttribute("stroke-dasharray", "10 8"); } });
 });
 
 Object.keys(E).forEach(k => {
   const e = E[k];
-  const g = el("g", {class:"est", tabindex:0, role:"button", "aria-label":e.n, "data-k":k}, gEst);
+  const g = el("g", {class:"est", tabindex:0, role:"button", "aria-label":e.n+(e.n2 ? " "+e.n2 : ""), "data-k":k}, gEst);
   if(e.hub){
     el("rect", {x:e.x-15, y:LANE[0]-16, width:30, height:LANE[ULT]-LANE[0]+32, rx:15, fill:"var(--st)", stroke:"var(--ink)", "stroke-width":4}, g);
-    const t = el("text", {x:e.x, y:LANE[ULT]+46, "text-anchor":"middle", class:"lbl", "font-size":18, "font-weight":800}, g); t.textContent = e.n;
+    const t = el("text", {x:e.x, y:LANE[ULT]+46, "text-anchor":"middle", class:"lbl", "font-size":18, "font-weight":800, "paint-order":"stroke", stroke:"var(--box)", "stroke-width":8, "stroke-linejoin":"round"}, g); t.textContent = e.n;
   } else {
     el("circle", {cx:e.x, cy:e.y, r:k.indexOf("out_") === 0 ? 20 : 13, fill:"var(--st)", stroke:"var(--ink)", "stroke-width":4}, g);
     const anc = e.lado === "e" ? "end" : (e.lado === "d" ? "start" : "middle");
     const tx = e.lado === "e" ? e.x-24 : (e.lado === "d" ? e.x+30 : e.x);
     const ty = e.lado === "c" ? (e.y < 290 ? e.y-24 : e.y+36) : e.y-2;
-    const t = el("text", {x:tx, y:ty, "text-anchor":anc, class:"lbl", "font-size":18, "font-weight":800}, g); t.textContent = e.n;
+    const halo = e.lado === "c" ? "var(--box)" : "var(--bg)";
+    const t = el("text", {x:tx, y:ty, "text-anchor":anc, class:"lbl", "font-size":18, "font-weight":800, "paint-order":"stroke", stroke:halo, "stroke-width":8, "stroke-linejoin":"round"}, g); t.textContent = e.n;
+    if(e.n2){ const t2 = el("tspan", {"font-weight":400}, t); t2.textContent = " "+e.n2; }
     if(e.s){ const s = el("text", {x:tx, y:ty+21, "text-anchor":anc, class:"lbl", "font-size":15, fill:"var(--sec)"}, g); s.style.fill = "var(--sec)"; s.textContent = e.s; }
   }
   g.addEventListener("click", () => mostrarEstacao(k));
@@ -269,8 +310,10 @@ const nC = document.getElementById("n-cont"), nT = document.getElementById("n-ti
 const bPlay = document.getElementById("b-play");
 const nR = document.getElementById("n-red");
 function inline(pai, t){
-  t.split(/(\*\*[^*]+\*\*)/).forEach(parte => {
+  t.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)\s]+\))/).forEach(parte => {
     if(!parte){ return; }
+    const lk = parte.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
+    if(lk){ const a = document.createElement("a"); a.href = lk[2]; a.rel = "noopener"; a.textContent = lk[1]; pai.appendChild(a); return; }
     if(parte.startsWith("**") && parte.endsWith("**")){ const b = document.createElement("strong"); b.textContent = parte.slice(2, -2); pai.appendChild(b); }
     else { pai.appendChild(document.createTextNode(parte)); }
   });
@@ -293,7 +336,7 @@ function narrar(cont, tit, txt, tag, refs){
   (refs || []).forEach(k => {
     const r = RED[k]; if(!r){ return; }
     const p = document.createElement("p"), em = document.createElement("em");
-    em.textContent = r[0]+": "+(r[2] ? "\u201C"+r[1]+"\u201D" : r[1]+" (resumo do dossiê; redação não conferida)");
+    em.textContent = r[0]+": "+(r[2] === 1 ? "\u201C"+r[1]+"\u201D" : r[1]+(r[2] === 2 ? " (paráfrase; redação literal não conferida)" : " (resumo do dossiê; redação não conferida)"));
     p.appendChild(em); nR.appendChild(p);
   });
 }
@@ -348,7 +391,7 @@ function tocar(){
 }
 function escolher(i){
   parar(); ativa = i; destacar();
-  if(i < 0){ ponto.setAttribute("opacity", 0); narrar("Visão geral", "Recebe, trata, fornece", "**Recebe:** o dado chega dos **sistemas que já existem**, de forma contínua e automatizada.\n\n**Trata:** é traduzido, **ligado à mesma mulher**, rotulado e filtrado **uma única vez**.\n\n**Fornece:** sai **só para quem pode usá-lo**: o setor que atende, a rede, o FONAR eletrônico, a vigilância, a gestão e o painel público.", "interp", ["d1pu","d5"]); return; }
+  if(i < 0){ ponto.setAttribute("opacity", 0); narrar("Visão geral", "Recebe, trata, fornece", "**Recebe:** o dado chega dos **sistemas que já existem**, de forma contínua e automatizada.\n\n**Trata:** é traduzido, **ligado à mesma mulher**, rotulado e filtrado **uma única vez**.\n\n**Fornece:** sai **só para quem pode usá-lo**: o setor que atende, a rede, o FONAR eletrônico, a vigilância, a gestão, o painel de integração e o relatório bienal.", "interp", ["d1pu","d5"]); return; }
   irPasso(0, false);
 }
 const cen = document.getElementById("cen");
@@ -357,6 +400,7 @@ const cen = document.getElementById("cen");
   b.type = "button";
   const sw = document.createElement("i"); sw.style.background = L.cor;
   b.append(sw, document.createTextNode(L.nome));
+  if(L.n2){ const s2 = document.createElement("span"); s2.style.fontWeight = 400; s2.textContent = L.n2; b.append(s2); }
   b.addEventListener("click", () => escolher(i - 1));
   cen.appendChild(b);
 });
